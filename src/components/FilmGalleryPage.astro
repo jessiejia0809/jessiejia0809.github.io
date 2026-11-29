@@ -60,8 +60,8 @@ const pieces=[
    <p class="zebra-logline sugarfree-logline">A former ballerina, a fractured memory.</p>
    <p class="sugarfree-role">Writer / Director / Producer</p>
    {(fullFilmUrl('Sugarfree') || fullFilmUrl('Sugarcoated Sugarfree')) && <div class="sugarfree-versions" aria-label="Sugarfree viewing options">
-    {fullFilmUrl('Sugarfree') && <div class="film-version"><FullFilmLink url={fullFilmUrl('Sugarfree')} title="Sugarfree" label="Watch film"/><p class="version-note">Sugarfree · Sound design in progress</p></div>}
-    {fullFilmUrl('Sugarcoated Sugarfree') && <div class="film-version adaptation"><FullFilmLink url={fullFilmUrl('Sugarcoated Sugarfree')} title="Sugarcoated Sugarfree" label="Watch animated adaptation" secondary/><p class="version-note"><span>Sugarcoated Sugarfree</span>Animation-led exploration with Dahyun</p></div>}
+    {fullFilmUrl('Sugarfree') && <div class="film-version"><FullFilmLink url={fullFilmUrl('Sugarfree')} title="Sugarfree" label="Watch film"/><p class="version-note">Image lock · Sound design in progress</p></div>}
+    {fullFilmUrl('Sugarcoated Sugarfree') && <div class="film-version adaptation"><FullFilmLink url={fullFilmUrl('Sugarcoated Sugarfree')} title="Sugarcoated Sugarfree" label="Watch film"/><p class="version-note"><span>Experimental animated adaptation</span>Animation-led exploration with Roo</p></div>}
    </div>}
    <div class="film-actions"><a class="enter-zebra" href="/film/sugarfree/">Film details</a></div>
    <a class="next-project" href="#lou">Next project: Lou</a>
@@ -189,5 +189,5 @@ dialog.addEventListener('close',()=>{document.body.style.overflow='';content.que
 
 <style>
 .film-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}.film-actions .enter-zebra{margin:0}.film-actions.has-full-film{margin:20px 0 6px}.film-actions.has-full-film .enter-zebra{padding:8px 0;border:0;background:none;font:11px/1.4 Arial,sans-serif;color:#9eac90;text-decoration:none}.film-actions.has-full-film .enter-zebra:hover{color:#e2e9d7}
-.sugarfree-versions{display:grid;gap:15px;margin:22px 0 20px}.sugarfree-versions .version-note{font:10px/1.65 Arial,sans-serif;color:#98a78c;margin:7px 0 0;max-width:260px}.version-note span{display:block;color:#b6c4aa}.sugarfree-versions .adaptation{border-top:1px solid #a6b79225;padding-top:10px}.sugarfree-versions .adaptation .version-note{margin-top:0}
+.sugarfree-versions{display:grid;gap:15px;margin:22px 0 20px}.sugarfree-versions .version-note{font:10px/1.65 Arial,sans-serif;color:#98a78c;margin:7px 0 0;max-width:260px}.version-note span{display:block;color:#b6c4aa}.sugarfree-versions .adaptation{border-top:1px solid #a6b79225;padding-top:10px}
 </style>
