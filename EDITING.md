@@ -103,3 +103,13 @@ Edit `content/personal.md` for the About photo sections and games text, and `con
 Every published file in `content/films/` appears individually at `/film/` and has a `/film/<filename>/` page. `order` controls sequence and `featured: true` uses a larger card. Keep `draft: true` for unpublished work. Year, runtime, director, and externalUrl are optional; leave unknown facts out. Existing descriptions remain in each Markdown body.
 
 Add images to `src/assets/images/` and list them in `gallery` with `image`, `alt`, optional `caption`, and `visible`. The first visible image becomes the card cover. An empty gallery shows labeled still placeholders. Add a YouTube `videoId` to replace the player placeholder; `externalUrl` retains a project link. Optional `process` entries have `title` and `note` fields. Zebra's Leslie and Isabel studies are in `src/pages/film/[id].astro`; replace their labeled portrait, reference, and costume placeholders with approved material. No costume imagery has been invented.
+
+## Unlisted admissions portfolio
+
+The `/review/[token]/` route reuses the portfolio and adds screener links. It is generated only when `ADMISSIONS_CONFIG` is present, has `noindex, nofollow`, disables page analytics, and is absent from the sitemap and public navigation. Do not add it to robots.txt.
+
+Local configuration lives in ignored `.env.local`. Its `ADMISSIONS_CONFIG` value is a JSON object with a stable 24–64 character hexadecimal `token` and a `screeners` array. Each screener needs `title`, `role`, and an HTTPS `url`. Keep Vimeo's unlisted hash in the URL. Do not commit the real config or route address.
+
+For deployment, set the GitHub Actions repository secret `ADMISSIONS_CONFIG` to the raw JSON value (without the environment assignment or enclosing single quotes). The existing Website workflow passes it to the build. The deployed HTML is accessible to anyone with the URL; this is search exclusion, not authentication. GitHub Pages build artifacts also contain the generated page.
+
+Before submission: supply missing screeners, verify each plays signed out, and curate time-based works to the admission requirements. Reusing the full portfolio does not enforce a 15-minute viewing limit.

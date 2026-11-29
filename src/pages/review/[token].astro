@@ -1,0 +1,16 @@
+---
+import FilmGalleryPage from '../../components/FilmGalleryPage.astro';
+export function getStaticPaths() {
+  const raw=import.meta.env.ADMISSIONS_CONFIG;
+  if (!raw) return [];
+  const config=JSON.parse(raw);
+  if (!/^[a-f0-9]{24,64}$/.test(config.token)) throw new Error('Admissions token must be 24–64 hexadecimal characters.');
+  if (!Array.isArray(config.screeners) || !config.screeners.length) throw new Error('Admissions screeners are required.');
+  for (const film of config.screeners) {
+    if (!film.title || !film.role || new URL(film.url).protocol!=='https:') throw new Error('Each screener needs a title, role, and HTTPS URL.');
+  }
+  return [{params:{token:config.token},props:{screeners:config.screeners}}];
+}
+const {screeners}=Astro.props;
+---
+<FilmGalleryPage admissions screeners={screeners}/>

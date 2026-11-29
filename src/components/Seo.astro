@@ -24,7 +24,7 @@ const structuredData=profile ? {
 ---
 <title>{title}</title>
 <meta name="description" content={site.description}/>
-<meta name="robots" content={noindex?'noindex, follow':'index, follow'}/>
+<meta name="robots" content={noindex?'noindex, nofollow':'index, follow'}/>
 <link rel="canonical" href={canonical}/>
 {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification}/>}
 <meta property="og:title" content={title}/>
