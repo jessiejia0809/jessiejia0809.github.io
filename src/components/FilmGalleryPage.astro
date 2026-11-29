@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import FilmCard from './FilmCard.astro';
+import FullFilmLink from './FullFilmLink.astro';
 import TeacherZhou from './TeacherZhou.astro';
 import PortfolioReels from './PortfolioReels.astro';
 import GameCards from './GameCards.astro';
@@ -13,6 +14,7 @@ import '../styles/lou-process.css';
 import '../styles/sugarfree-showcase.css';
 import characters from '../../content/zebra-characters.json';
 const { admissions=false, screeners=[] }=Astro.props;
+const fullFilmUrl=(title:string)=>admissions ? screeners.find((film:{title:string;url:string})=>film.title.trim().toLowerCase()===title.trim().toLowerCase())?.url : undefined;
 const films=(await getCollection('films',({data})=>!data.draft)).sort((a,b)=>a.data.order-b.data.order);
 const stills=films.find(f=>f.id==='zebra')!.data.gallery.filter(f=>f.visible);
 const remainingStills=stills.filter(f=>['zebra-middle-4.png','zebra-middle-5.png'].includes(f.image));
@@ -36,10 +38,9 @@ const pieces=[
 {!admissions && <PortfolioReels/>}
 <div class="stills-backdrop" aria-hidden="true">{stills.map(f=><Photo name={f.image} alt=""/>)}</div>
 <main id="main" class="universe aligned-universe">
- {admissions && <section class="admissions-screeners" aria-labelledby="screeners-title"><p class="tiny-label">Jessie Jia · Selected work</p><h1 id="screeners-title">Screening room</h1><div class="screener-links">{screeners.map((film: {title:string; role:string; url:string})=><a href={film.url} target="_blank" rel="noopener noreferrer"><strong>{film.title} <span aria-hidden="true">↗</span></strong><span>{film.role}</span><small>Watch film · opens in a new tab</small></a>)}</div><a class="screening-explore" href="#zebra">Explore the portfolio ↓</a></section>}
  <a href="/film-index/" class="floating-films" aria-label="View all projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span>All projects</span></a>
  <section id="zebra" class="aligned-zebra" aria-label="Zebra interactive gallery">
- <aside class="zebra-intro"><a class="intro-poster" href="/film/zebra/" aria-label="Explore Zebra"><Photo name="zebra-poster.png" alt="Zebra official film poster" eager/></a><span class="tiny-label">Narrative short · 2026</span><h1 class="project-title">Zebra <span lang="zh">斑马</span></h1><a class="zebra-instagram" href="https://www.instagram.com/zebraa_film/" target="_blank" rel="noopener noreferrer" aria-label="Zebra on Instagram (opens in new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@zebraa_film</span></a><p class="zebra-logline">A boy who always sees a crying zebra and a girl who needs to be seen.</p><p class="sugarfree-role">Writer / Director / Producer</p><a class="zebra-selection" href="https://www.nyshorts.net/" target="_blank" rel="noopener noreferrer">Official selection · New York Shorts 2026 <span aria-hidden="true">↗</span></a><a class="enter-zebra" href="/film/zebra/">Film details</a><a class="next-project" href="#sugarfree">Next project: Sugarfree</a></aside>
+ <aside class="zebra-intro"><a class="intro-poster" href="/film/zebra/" aria-label="Explore Zebra"><Photo name="zebra-poster.png" alt="Zebra official film poster" eager/></a><span class="tiny-label">Narrative short · 2026</span><h1 class="project-title">Zebra <span lang="zh">斑马</span></h1><a class="zebra-instagram" href="https://www.instagram.com/zebraa_film/" target="_blank" rel="noopener noreferrer" aria-label="Zebra on Instagram (opens in new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>@zebraa_film</span></a><p class="zebra-logline">A boy who always sees a crying zebra and a girl who needs to be seen.</p><p class="sugarfree-role">Writer / Director / Producer</p><a class="zebra-selection" href="https://www.nyshorts.net/" target="_blank" rel="noopener noreferrer">Official selection · New York Shorts 2026 <span aria-hidden="true">↗</span></a><div class="film-actions"><a class="enter-zebra" href="/film/zebra/">Film details</a><FullFilmLink url={fullFilmUrl('Zebra')} title="Zebra"/></div><a class="next-project" href="#sugarfree">Next project: Sugarfree</a></aside>
  <div class="zebra-sections project-scroll" tabindex="0" role="region" aria-label="Zebra project details">
  <section id="gallery-motion" class="aligned-section"><header><h2>Lovers living parallel lives</h2><span>Framing / Rhythm / Light</span></header><div class="parallel-montage"><figure class="parallel-frame"><Photo name="zebra-set/kitchen-final.png" alt="Leslie in the cool kitchen and Isabel in the warm hallway, divided within a shared frame"/></figure><div class="parallel-four">{parallelFrames.map(f=><div><Photo name={f.image} alt={f.alt}/></div>)}</div></div><div class="cut-grid">{pieces.slice(0,2).map(p=><button class="aligned-piece" data-piece={p.id} aria-label={`Open ${p.title}`}><video muted loop playsinline preload="metadata" poster={`/media/zebra/${p.poster}`} data-preview><source src={`/media/zebra/${p.video}.mp4`} type="video/mp4"/></video><span class="piece-caption"><strong>{p.title}</strong><span>↗</span></span><small>{p.note}</small><span class="piece-extra">{p.description}</span></button>)}</div></section>
  <div class="project-depth-content" id="zebra-study">
@@ -58,7 +59,7 @@ const pieces=[
    <h2 id="sugarfree-title" class="project-title">Sugarfree <span lang="zh">控糖</span></h2>
    <p class="zebra-logline sugarfree-logline">A former ballerina, a fractured memory.</p>
    <p class="sugarfree-role">Writer / Director / Producer</p>
-   <a class="enter-zebra" href="/film/sugarfree/">Film details</a>
+   <div class="film-actions"><a class="enter-zebra" href="/film/sugarfree/">Film details</a><FullFilmLink url={fullFilmUrl('Sugarfree')} title="Sugarfree"/></div>
    <a class="next-project" href="#lou">Next project: Lou</a>
   </aside>
   <div class="zebra-sections project-scroll sugarfree-sections" tabindex="0" role="region" aria-label="Sugarfree animation and design">
@@ -97,7 +98,7 @@ const pieces=[
  </section>
  <BetrayalFeature/>
  <section id="film-collection" class="universe-collection"><header><h2>More</h2></header>
- <div class="universe-films">{films.filter(f=>!['zebra','sugarfree','lou'].includes(f.id)).map(film=><FilmCard film={film} previewObserved/>)}<GameCards omitBetrayal/></div>
+ <div class="universe-films">{films.filter(f=>!['zebra','sugarfree','lou'].includes(f.id)).map(film=><FilmCard film={film} previewObserved fullFilmUrl={fullFilmUrl(film.data.title)}/>)}<GameCards omitBetrayal/></div>
  </section>
  <div class="universe-signoff"><a href="/film-index/">View all project cards ↗</a></div>
 </main>
@@ -183,5 +184,5 @@ dialog.addEventListener('close',()=>{document.body.style.overflow='';content.que
 </Page>
 
 <style>
-.admissions-screeners{padding:clamp(28px,5vw,72px);margin:30px 0 50px;border:1px solid #66775366;background:#10160ff2;color:#dce4d1;scroll-margin-top:90px}.admissions-screeners h1{font:400 clamp(30px,5vw,54px)/1.1 Georgia,serif;margin:14px 0 28px}.screener-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.screener-links a{display:flex;flex-direction:column;gap:9px;border:1px solid #66775377;padding:22px;text-decoration:none;color:inherit}.screener-links strong{font:24px Georgia,serif}.screener-links span,.screener-links small{font:12px/1.5 Arial,sans-serif;color:#b8c5aa}.screener-links a:hover{background:#273120}.screener-links a:focus-visible,.screening-explore:focus-visible{outline:2px solid #dce4d1;outline-offset:4px}.screening-explore{display:inline-block;margin-top:24px;color:inherit;font:13px Arial,sans-serif}
+.film-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}.film-actions .enter-zebra{margin:0}
 </style>

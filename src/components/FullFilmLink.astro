@@ -1,0 +1,7 @@
+---
+const {url,title}=Astro.props;
+---
+{url && <a class="full-film-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${title} — full film (opens in a new tab)`}>Full film <span aria-hidden="true">↗</span></a>}
+<style>
+.full-film-link{display:inline-flex;align-items:center;gap:5px;min-height:32px;color:#c5d1b5;font:11px/1.4 Arial,sans-serif;text-decoration:underline;text-decoration-color:#748361;text-underline-offset:4px;white-space:nowrap}.full-film-link:hover{color:#eff4e4;text-decoration-color:currentColor}.full-film-link:focus-visible{outline:2px solid #c5d1b5;outline-offset:4px;border-radius:1px}
+</style>
