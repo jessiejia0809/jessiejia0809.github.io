@@ -1,8 +1,11 @@
 ---
-title: "AI for 3D Problem Solving: Machine–Artifact Co-Design"
+title: "Early-Stage Ideation in Machine–Artifact Co-Design"
+image: "machine-artifact-prototype.webp"
+alt: "LEGO machine prototype with geared yarn guides on a shared baseplate."
+credit: "LEGO machine prototype"
 group: "craft"
 order: 2
 draft: false
 ---
 
-Designing and piloting strand-based co-design tasks to study how AI supports problem–solution co-evolution as design spaces and evaluation criteria emerge.
+How can computational tools support early inchoate design ideas before they become well-defined computational problems? Through think-aloud studies and LEGO prototyping, we investigate how makers co-invent textile structures and fabrication machines. Our system supports analogical exploration through a taxonomy of fabrication primitives and multimodal interpretation of hand manipulations into yarn operations and machine functions.

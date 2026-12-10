@@ -1,5 +1,5 @@
 ---
-title: "TrumanBench: Multi-Agent LLMs for End-User Programming"
+title: "TrumanBench: LLMs for End-User Programming"
 group: "agents"
 order: 2
 image: "trumanbench-results.webp"
@@ -13,4 +13,4 @@ links:
 draft: false
 ---
 
-Developed a benchmark and automated evaluation pipeline for comparing LLM systems on real-world code modification tasks.
+How well can LLMs turn non-programmers' requests into changes to an existing software system? TrumanBench has 23 tasks in a 20,000-line codebase. It evaluates how well a model interprets the request, whether it completes the task, and whether it makes unintended changes in connected components.

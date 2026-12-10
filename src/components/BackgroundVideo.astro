@@ -1,0 +1,9 @@
+---
+const {src,poster,...attrs}=Astro.props;
+---
+<video {...attrs} data-cinematic-video autoplay muted loop playsinline preload="metadata" poster={poster} aria-hidden="true"><source src={src} type="video/mp4"/></video>
+<script>
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const sync=()=>document.querySelectorAll<HTMLVideoElement>('[data-cinematic-video]').forEach(video=>{if(motion.matches){video.pause();}else{video.play().catch(()=>{});}});
+motion.addEventListener('change',sync);sync();
+</script>

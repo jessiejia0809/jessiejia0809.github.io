@@ -1,20 +1,22 @@
 background: "yiyi.webp"
-backgroundCredit: "Yi Yi"
-backgroundDirector: "Edward Yang"
-backgroundYear: 2000
+backgroundVideo: "/videos/a-time-to-live-and-a-time-to-die.mp4"
+backgroundPoster: "/videos/a-time-to-live-and-a-time-to-die.jpg"
+backgroundCredit: "A Time to Live and a Time to Die"
+backgroundDirector: "Hou Hsiao-hsien"
+backgroundYear: 1985
 title: "Research"
-intro: "I study how AI changes creative practice, with an emphasis on human agency, craftsmanship, and expression. My work spans human–AI interaction, multi-agent systems, and robot learning."
+intro: "I design and study computational creativity support tools for early-stage ideation, and interactive experiences that shape how people attend to and make sense of others."
 affiliation: "Jessie Jia · Cornell University · B.S. Computer Science, 2026"
 groups:
   -
     id: "craft"
-    title: "Generative AI & craftsmanship"
+    title: "Computational Support for Creative Practice"
     affiliation: "Cornell HCI · Advisor: Qian Yang"
   -
     id: "agents"
-    title: "Multi-agent systems"
+    title: "Human-Centered AI Systems"
     affiliation: "Cornell HCI · Advisor: Qian Yang"
   -
     id: "robotics"
-    title: "Robot learning"
+    title: "Robot Learning"
     affiliation: "Cornell Robotics · Advisor: Kuan Fang"

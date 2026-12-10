@@ -3,9 +3,9 @@ title: "About me"
 portrait: "portrait.webp"
 portraitAlt: "Jessie beside a balcony overlooking a courtyard."
 background: "burning-one.webp"
-backgroundCredit: "Burning"
-backgroundDirector: "Lee Chang-dong"
-backgroundYear: 2018
+backgroundCredit: "Lust, Caution"
+backgroundDirector: "Ang Lee"
+backgroundYear: 2007
 ---
 
 <div class="eyebrow">About me</div>

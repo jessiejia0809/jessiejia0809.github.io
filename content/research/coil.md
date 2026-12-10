@@ -1,5 +1,5 @@
 ---
-title: "Correspondence-Oriented Imitation Learning"
+title: "Correspondence-Oriented Imitation Learning (COIL)"
 group: "robotics"
 order: 1
 image: "coil-overview.webp"
@@ -16,4 +16,4 @@ links:
 draft: false
 ---
 
-Built real-to-simulation infrastructure in ManiSkill using DROID demonstrations and point-cloud assets to evaluate visuomotor policies conditioned on 3D correspondences.
+COIL represents manipulation tasks with 3D keypoint correspondences and uses them to guide robot control. I led the real-to-sim infrastructure in ManiSkill, which generates demonstrations and correspondence annotations across a range of tabletop tasks.

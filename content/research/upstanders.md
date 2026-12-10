@@ -1,5 +1,5 @@
 ---
-title: "Upstanders’ Practicum: Interactive Multi-Agent Simulation"
+title: "Truman Agents / Upstanders' Practicum"
 group: "agents"
 order: 1
 image: "upstanders-interface.webp"
@@ -16,4 +16,4 @@ links:
 draft: false
 ---
 
-Developed TRUMAN AGENTS and analyzed data from a 34-participant study examining attention shifts toward active intervention in cyberbullying.
+Using an LLM-powered social media simulation, we study what keeps young adults from speaking up against cyberbullying. Across three studies with 34 participants, we looked at how shifts in attention and social understanding shape whether bystanders step in publicly.
