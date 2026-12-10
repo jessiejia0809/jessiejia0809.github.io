@@ -1,6 +1,6 @@
 /* Nighthawks palette, shared by every page.
    Night street and diner light on dark pages; diner wall and counter wood on the light one.
-   Accent rule: yellow only on dark, mahogany only on ivory, never both. */
+   Text accents: yellow on dark, mahogany on ivory. Brick red is only for the Watch reels button. */
 :root{
   --nh-well:#0a1312;   /* behind film stills and video */
   --nh-night:#101c19;  /* portfolio and film page ground */
@@ -11,6 +11,7 @@
   --nh-muted:#bcc6b9;  /* body copy on dark */
   --nh-paper:#eee9d8;  /* headings on dark */
   --nh-lamp:#e2d995;   /* accent on dark */
+  --nh-brick:#8c3b24;  /* filled button on dark (Watch reels) */
   --nh-ivory:#f4f0e2;  /* research page ground */
   --nh-ink:#22302b;
   --nh-ink-soft:#56635a;
