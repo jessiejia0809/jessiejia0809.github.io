@@ -51,7 +51,7 @@ focalPoint: 50% 50%
 
 The focal point controls desktop cropping. On mobile the whole frame is shown. The film title, director, and year appear discreetly at the bottom of the entrance.
 
-The `background` setting in `content/about.md` and `content/research.yml` selects each page’s faint film frame. Use `**bold text**` in the biography for green highlights. The Cornell photograph is `/images/cornell.webp` in `public/images/`; replace that file or edit its image line in the biography. Crew credits in `content/filmography.yml` accept an optional `url` for the work’s link and `director` for its credit.
+The `background` setting in `content/about.md` and `content/research.yml` selects each page’s faint film frame. The Cornell photograph is `/images/cornell.webp` in `public/images/`; replace that file or edit its image line in the biography. Crew credits in `content/filmography.yml` accept an optional `url` for the work’s link and `director` for its credit.
 
 ## Add, hide and reorder
 
@@ -73,6 +73,10 @@ gallery:
 ```
 
 YAML indentation matters. Use spaces rather than tabs. If text contains a colon, put it in quotes. Keep `true` and `false` unquoted.
+
+## Colors and type
+
+The shared palette and fonts are in `src/styles/tokens.css`. Dark pages use yellow (`--nh-lamp`) for emphasis; the Research page uses mahogany (`--nh-wood`). In `content/about.md`, `<strong>` turns a phrase yellow. Keep it to who you are and one idea, so the emphasis still reads.
 
 ## CV
 

@@ -32,7 +32,7 @@ body.academic:has(.page-backdrop) footer{margin-left:32%;color:#647164;border-co
 .research-page .research-opening{max-width:660px;margin:0 0 36px}
 .research-page .research-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin-bottom:12px}
 .research-page .research-identity{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
-.research-page .research-intro{margin:0;font:400 14px/1.75 Arial,Helvetica,sans-serif;letter-spacing:0}
+.research-page .research-intro{margin:0;font:400 14px/1.75 var(--sans);letter-spacing:0}
 .research-page .research-intro strong{font-weight:600;color:#486044}
 .research-page .research-contact{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:0;font-size:12px}
 .research-page .research-contact a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;padding:6px;border:0;border-radius:3px;color:#647164;line-height:1;text-decoration:none}
@@ -73,3 +73,50 @@ body.academic:has(.page-backdrop) footer{margin-left:32%;color:#647164;border-co
 }
 
 body.academic:has(.page-backdrop) video.page-backdrop{object-position:44% center}
+
+/* Research: the lit interior. Ivory ground, serif headings, one mahogany accent. */
+body.academic:has(.page-backdrop){--ink:var(--nh-ink);--muted:var(--nh-ink-soft);--rule:#d9d3bf;background:var(--nh-ivory);color:var(--nh-ink)}
+body.academic:has(.page-backdrop) .navigation{background:linear-gradient(var(--nh-ivory),#f4f0e2bb 65%,transparent);color:var(--nh-ink)}
+body.academic:has(.page-backdrop) .research-page{--muted:var(--nh-ink-soft);--rule:#d9d3bf;background:var(--nh-ivory);color:var(--nh-ink)}
+body.academic:has(.page-backdrop) footer{color:var(--nh-ink-soft);border-color:#d9d3bf;font-size:13px}
+.academic .navigation a{font-size:13px}
+.research-page .research-identity,.research-page .affiliation{font-size:13px}
+.research-page .research-meta{margin-bottom:18px}
+.research-page .research-opening{max-width:720px;margin-bottom:64px}
+.research-page .research-intro{font:400 clamp(20px,1.7vw,25px)/1.5 var(--serif);letter-spacing:-.01em}
+.research-page .research-intro strong{font-weight:400;color:var(--nh-wood)}
+.research-page section{margin-top:64px}
+.research-page h2{font:400 24px/1.35 var(--serif);letter-spacing:-.015em;padding-bottom:14px}
+.research-page .affiliation{margin:12px 0 32px}
+.research-page h3{font:400 18px/1.4 var(--serif);margin-bottom:10px}
+.research-page .prose p{font-size:15px;line-height:1.7}
+.research-page .citation,.research-page .publication .citation{font-size:13px;line-height:1.6;color:var(--nh-ink-soft);margin-top:14px}
+.research-page .citation strong{font-weight:500;color:var(--nh-ink)}
+.research-page .paper-links{font-size:13px!important;margin-top:14px!important}
+.research-page .paper-links a{border-color:#87431f66}
+.research-page .paper-links a:hover,.research-page .affiliation a:hover{color:var(--nh-wood);border-color:var(--nh-wood);text-decoration:none}
+.research-page .affiliation a{border-bottom:1px solid #d9d3bf}
+.research-page .research-contact a{color:var(--nh-ink-soft)}
+.research-page .research-contact a:hover{color:var(--nh-wood);background:none}
+body.academic:has(.page-backdrop) .research-page figcaption{font-size:12px;color:var(--nh-ink-soft)}
+body.academic:has(.page-backdrop) .research-page .publication{margin:36px 0 56px;gap:32px}
+body:has(.page-backdrop) .page-background-credit,.entrance-credit{font-size:12px}
+body:has(.page-backdrop) .page-background-credit span,.entrance-credit span{font-size:11px}
+@media(max-width:800px){.research-page section{margin-top:48px}.research-page .research-opening{margin-bottom:44px}.research-page h2{font-size:22px}}
+@media(max-width:520px){body.academic:has(.page-backdrop) .research-page .figure-link{max-width:none}body.academic:has(.page-backdrop) .research-page .publication{margin:28px 0 48px;gap:18px}}
+
+/* Portfolio and film pages: the street outside. */
+body.cinema{background:var(--nh-night);color:var(--nh-paper)}
+.cinema .navigation a{font-size:13px;letter-spacing:.04em;color:var(--nh-muted)}
+.cinema .navigation a[aria-current]{color:var(--nh-lamp);text-underline-offset:9px}
+.cinema .navigation a:hover{color:var(--nh-paper)}
+.cinema footer{color:var(--nh-muted);border-color:var(--nh-rule);font-size:13px}
+.film-detail-page .detail-about .prose{font-size:15px;line-height:1.75;max-width:680px;color:var(--nh-muted)}
+.film-detail-page .detail-section>h2,.film-detail-page .detail-about h2,.film-detail-page .study-heading h2{font:400 24px/1.35 var(--serif);letter-spacing:-.015em}
+.film-detail-page .detail-about .prose h2{font-size:20px;color:var(--nh-paper);margin:32px 0 12px}
+.film-detail-page .detail-nav{font-size:13px}
+.film-detail-page .detail-nav a:hover,.film-detail-page .prose a:hover,.film-pagination a:hover{color:var(--nh-lamp)}
+.research-page .research-intro,.detail-logline{text-wrap:balance}
+.research-page h3{font-feature-settings:"halt"}
+.research-page h3{font-family:Georgia,"PingFang SC","Noto Sans SC",serif}
+.cinema footer{padding-inline:0}

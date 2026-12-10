@@ -1,0 +1,24 @@
+/* Nighthawks palette, shared by every page.
+   Night street and diner light on dark pages; diner wall and counter wood on the light one.
+   Accent rule: yellow only on dark, mahogany only on ivory, never both. */
+:root{
+  --nh-well:#0a1312;   /* behind film stills and video */
+  --nh-night:#101c19;  /* portfolio and film page ground */
+  --nh-raised:#172722; /* cards and panels */
+  --nh-rule:#2c3d37;
+  --nh-edge:#5d7067;
+  --nh-faint:#98a79c;  /* smallest captions */
+  --nh-muted:#bcc6b9;  /* body copy on dark */
+  --nh-paper:#eee9d8;  /* headings on dark */
+  --nh-lamp:#e2d995;   /* accent on dark */
+  --nh-ivory:#f4f0e2;  /* research page ground */
+  --nh-ink:#22302b;
+  --nh-ink-soft:#56635a;
+  --nh-wood:#87431f;   /* accent on ivory */
+  --serif:Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,blockquote{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#e2d995;color:#14231f}
