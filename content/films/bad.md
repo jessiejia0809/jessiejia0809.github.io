@@ -9,7 +9,7 @@
   "logline": "Synopsis forthcoming.",
   "gallery": [],
   "director": "Sid Martis and Alexander Park",
-  "externalUrl": "https://www.youtube.com/watch?v=Jy4KUaU2ntY&t=1s",
+  "externalUrl": "https://www.thevoicesof.org/resources",
   "videoId": "Jy4KUaU2ntY"
 }
 ---

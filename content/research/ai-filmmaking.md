@@ -1,5 +1,5 @@
 ---
-title: "Craftsmanship in Generative AI Filmmaking: Lou (《楼》)"
+title: "Craftsmanship in Generative AI Filmmaking: Lou 《楼》"
 group: "craft"
 order: 1
 image: "lou-model-preview.png"
