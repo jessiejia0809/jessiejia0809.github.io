@@ -16,4 +16,4 @@ links:
 draft: false
 ---
 
-COIL represents manipulation tasks with 3D keypoint correspondences and uses them to guide robot control. I led the real-to-sim infrastructure in ManiSkill, which generates demonstrations and correspondence annotations across a range of tabletop tasks.
+COIL uses 3D keypoint correspondences for flexible visuomotor control. I led the development of real-to-sim infrastructure in ManiSkill3, generating manipulation demonstrations with hindsight correspondence labels for self-supervised policy training.

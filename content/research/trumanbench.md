@@ -13,4 +13,4 @@ links:
 draft: false
 ---
 
-How well can LLMs turn non-programmers' requests into changes to an existing software system? TrumanBench has 23 tasks in a 20,000-line codebase. It evaluates how well a model interprets the request, whether it completes the task, and whether it makes unintended changes in connected components.
+How well can LLMs translate non-programmers’ intentions into changes to an existing software system? TrumanBench comprises 23 tasks in a 20,000-line codebase. I built evaluation tooling and reviewed over 350 outputs, examining how models interpret requests and handle dependencies across components.

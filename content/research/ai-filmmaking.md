@@ -12,4 +12,4 @@ links:
 draft: false
 ---
 
-Through making *Lou*, a 30-minutes narrative film set in a Hakka *weilongwu*, I investigate how filmmakers negotiate artistic intentions with generative AI while preserving the cultural and emotional specificity of personal memory.
+Through making *Lou*, a 30-minute narrative film set in a Hakka *weilongwu*, I investigate how filmmakers negotiate artistic intentions with generative AI while preserving the cultural and emotional specificity of personal memory. I develop an AI filmmaking pipeline using Nano Banana, Midjourney, Atlas, and Blender, alongside an interactive intention map connecting screenplay annotations to historical references and audiovisual motifs.

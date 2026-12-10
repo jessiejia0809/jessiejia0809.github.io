@@ -16,4 +16,4 @@ links:
 draft: false
 ---
 
-Using an LLM-powered social media simulation, we study what keeps young adults from speaking up against cyberbullying. Across three studies with 34 participants, we looked at how shifts in attention and social understanding shape whether bystanders step in publicly.
+What keeps young adults from speaking up against cyberbullying? I led the development of an open-source social media simulator populated by configurable LLM agents. Across three studies with 34 participants, we identified three sequential shifts in attention preceding public bystander intervention.

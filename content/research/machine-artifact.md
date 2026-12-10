@@ -8,4 +8,4 @@ order: 2
 draft: false
 ---
 
-How can computational tools support early inchoate design ideas before they become well-defined computational problems? Through think-aloud studies and LEGO prototyping, we investigate how makers co-invent textile structures and fabrication machines. Our system supports analogical exploration through a taxonomy of fabrication primitives and multimodal interpretation of hand manipulations into yarn operations and machine functions.
+How can computational tools support inchoate design ideas before they become well-defined computational problems? Through think-aloud studies and LEGO prototyping, we investigate how makers co-invent textile structures and fabrication machines. Our system integrates Kinebrick motion simulation, analogical exploration grounded in fabrication primitives, and multimodal interpretation of hand manipulations into yarn operations and machine functions.
