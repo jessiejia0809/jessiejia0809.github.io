@@ -1,0 +1,42 @@
+---
+import FilmmakerStrip from './FilmmakerStrip.astro';
+---
+<section class="personal-notes" aria-label="Beyond research">
+<section class="cinema-notes" aria-labelledby="cinema-notes-title">
+  <div class="cinema-intro">
+    <div class="cinema-copy">
+      <h2 id="cinema-notes-title">In theaters, at festivals.</h2>
+      <p>Outside of research, you can most likely find me in theaters or at film festivals. My favorite theater is Metrograph in the Lower East Side, Manhattan.</p>
+    </div>
+    <div class="cinema-stills">
+      <figure><img src="/images/personal/cinema.webp" alt="Jessie at Chuan Mei Theater in Tainan." loading="lazy" /><figcaption>Chuan Mei Theater · Tainan</figcaption></figure>
+      <figure><img src="/images/personal/cannes.webp" alt="Jessie at the Cannes Film Festival." loading="lazy" /><figcaption>Cannes Film Festival · 2025</figcaption></figure>
+    </div>
+  </div>
+  <FilmmakerStrip />
+</section>
+<div class="personal-row games-note"><figure><img src="/images/personal/game.webp" alt="Jessie showing Sweet Sweet Betrayal on a phone." loading="lazy" /></figure><div><h2>I also make games for fun.</h2><p><em>Sweet Sweet Betrayal</em> and <em>S.A.M.S.A.</em> — multiplayer mischief and a 2D escort platformer.</p><a href="/portfolio/#sweet-sweet-betrayal">Explore my games ↗</a></div></div>
+</section>
+
+<style>
+  .cinema-notes { margin-bottom: 48px; }
+  .cinema-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 52px);
+    margin-bottom: 28px;
+  }
+  .cinema-copy h2 { margin-bottom: 16px; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.15; }
+  .cinema-copy p { max-width: 46ch; margin: 0; font-size: 14px; line-height: 1.75; }
+  .cinema-stills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cinema-stills img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 1px; }
+  .cinema-stills figure { min-width: 0; }
+  .cinema-stills figcaption { margin-top: 7px; font-size: 10px; line-height: 1.5; color: #a5b1a5; }
+  @media (max-width: 640px) {
+    .cinema-intro { grid-template-columns: 1fr; gap: 22px; margin-bottom: 24px; }
+    .cinema-copy p { max-width: 48ch; }
+    .cinema-stills { width: min(100%, 360px); }
+    .cinema-notes { margin-bottom: 36px; }
+  }
+</style>

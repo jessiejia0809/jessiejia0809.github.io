@@ -1,0 +1,112 @@
+---
+const photos = [
+  ['ang-lee', 'Ang Lee', 'Brokeback Mountain'],
+  ['bi-gan', 'Bi Gan', 'Resurrection'],
+  ['lee-chang-dong', 'Lee Chang-dong', 'Possible Love'],
+  ['all-of-a-sudden', 'Ryūsuke Hamaguchi', 'All of a Sudden'],
+  ['jia-zhangke', 'Jia Zhangke', 'Caught by the Tides'],
+  ['shunji-iwai', 'Shunji Iwai', 'Love Letter'],
+  ['brady-corbet', 'Brady Corbet', 'The Brutalist'],
+  ['sho-miyake', 'Shō Miyake', 'Two Seasons, Two Strangers'],
+  ['hamaguchi-lecture', 'Ryūsuke Hamaguchi', 'Amos Vogel Lecture'],
+  ['shiori-ito', 'Shiori Itō', 'Black Box Diaries'],
+  ['pat-boonnitipat', 'Pat Boonnitipat', 'How to Make Millions Before Grandma Dies'],
+  ['mohammad-rasoulof', 'Mohammad Rasoulof', 'The Seed of the Sacred Fig'],
+  ['wang-bing', 'Wang Bing', 'Youth (Spring)'],
+  ['left-handed-girl', 'Shih-Ching Tsou & Sean Baker', 'Left-Handed Girl', 'Directed by Shih-Ching Tsou · Co-written by Shih-Ching Tsou and Sean Baker'],
+];
+---
+<section class="filmmaker-strip" aria-label="Screenings and filmmaker talks" id="filmmaker-strip-title">
+  <div class="reel" tabindex="0" aria-label="Filmmaker photographs">
+    <div class="track">
+      {[false, true].map(copy => (
+        <div class="sequence" aria-hidden={copy ? 'true' : undefined}>
+          {photos.map(([id, name, title, credit]) => (
+            <figure tabindex={copy ? undefined : 0} aria-label={`${name} · ${title}${credit ? ' · ' + credit : ''}`}>
+              <div class="exposure">
+                <img src={`/images/directors/${id}.jpg`} alt="" decoding="async" />
+                <div class="credits">
+                  <cite>{title}</cite>
+                  <span>{name}</span>
+                  {credit && <small>{credit}</small>}
+                </div>
+              </div>
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .filmmaker-strip { --frame-width: 168px; --frame-height: 112px; margin: 0; }
+  .reel { overflow: hidden; }
+  .track { display: flex; width: max-content; animation: run-reel 100s linear infinite; }
+  @keyframes run-reel { to { transform: translateX(-50%); } }
+  .reel:focus-within .track { animation: none; }
+  .sequence {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    padding: 14px 4px 0 0;
+    background: linear-gradient(#080f0d, #080f0d) top / 100% calc(var(--frame-height) + 28px) no-repeat;
+  }
+  .sequence::before, .sequence::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='5'%3E%3Crect x='5' width='7' height='5' rx='1' fill='%23899b8b' fill-opacity='.3'/%3E%3C/svg%3E") repeat-x;
+    pointer-events: none;
+  }
+  .sequence::before { top: 4px; }
+  .sequence::after { top: calc(var(--frame-height) + 19px); }
+  .sequence figure { flex: 0 0 var(--frame-width); width: var(--frame-width); margin: 0; }
+  .exposure { position: relative; height: var(--frame-height); overflow: hidden; }
+  .exposure img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .sequence figcaption {
+    box-sizing: border-box;
+    min-height: 46px;
+    margin: 0;
+    padding: 21px 3px 0;
+    color: #bcc6b9;
+    font-family: var(--serif);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .credits {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    padding: 10px;
+    background: #08110eeb;
+    color: #eee9d8;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.35;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .credits cite { font-family: var(--serif); font-size: 15px; line-height: 1.15; }
+  .credits span { color: #bcc6b9; }
+  .credits small { font-size: 9px; color: #bcc6b9; }
+  figure:hover .credits, figure:focus-within .credits { opacity: 1; }
+  figure:focus-visible { outline: 1px solid #e2d995; outline-offset: -1px; }
+  @media (max-width: 550px) {
+    .filmmaker-strip { --frame-width: 150px; --frame-height: 100px; }
+    .credits { padding: 7px; gap: 3px; }
+    .credits cite { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credits { transition: none; }
+    .track { animation: none; }
+    .reel { overflow-x: auto; }
+    .sequence[aria-hidden="true"] { display: none; }
+  }
+</style>
