@@ -120,9 +120,9 @@ nav a{font-size:13px}
 header{max-width:none;padding:18px 4%}
 /* The film recedes once the biography ends, so the photographs stand alone. */
 .personal-notes,.about-footer{position:relative;z-index:2}
-.personal-notes{border-top:0;margin-bottom:0;padding:150px 0 72px}
+.personal-notes{border-top:0;margin-bottom:0;padding:72px 0 64px}
 .personal-notes::before,.about-footer::before{display:block;content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:#14231f}
-.personal-notes::before{background:linear-gradient(180deg,#14231f00,#14231f 150px)}
+.personal-notes::before{background:linear-gradient(180deg,#14231f00,#14231f 72px)}
 .quote-note{max-width:none}
 @media(max-width:700px){header{padding:14px 24px}.personal-notes{margin-bottom:0;padding:56px 0 48px}}
 html{overflow-x:clip}
