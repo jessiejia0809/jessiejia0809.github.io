@@ -13,12 +13,12 @@ const photographs = [
 ];
 const roles:Record<string,string>={'Sugarfree':'Writer · Director · Producer','Delilah':'Director of photography','Undone':'Director of photography','Zebra':'Writer · Director · Producer','Milkshake Kiss':'1st AC'};
 const moments:Record<string,string>={'zebra-qa':'Post-screening Q&A','zebra-festival':'Festival screening'};
-const photos=photographs.map(p=>({...p,moment:moments[p.id],role:roles[p.title],festival:['zebra-qa','zebra-festival'].includes(p.id)?'New York Shorts International Film Festival':undefined,name:`about-bts/${p.id}.webp`}));
+const photos=photographs.map(p=>({...p,project:p.title.toLowerCase().replaceAll(' ','-'),moment:moments[p.id],role:roles[p.title],festival:['zebra-qa','zebra-festival'].includes(p.id)?'New York Shorts International Film Festival':undefined,name:`about-bts/${p.id}.webp`}));
 ---
 <section class="bts-gallery" aria-labelledby="bts-title">
  <h2 id="bts-title">On set, and beyond.</h2>
  <div class="bts-collage">
- {photos.map((photo,index)=><figure class={`bts-frame bts-${photo.id}`} tabindex="0" aria-describedby={`bts-caption-${index}`}><Photo name={photo.name} alt={photo.alt}/><figcaption id={`bts-caption-${index}`}><span class="bts-caption-content">{photo.moment&&<span class="bts-moment">{photo.moment}</span>}<span class="bts-film">{photo.title}</span><span class="bts-credit">{photo.role}</span>{photo.festival&&<span class="bts-festival">{photo.festival}</span>}</span></figcaption></figure>)}
+ {photos.map((photo,index)=><figure class={`bts-frame bts-${photo.id}`} ><a class="bts-project-link" href={`/portfolio/#${photo.project}`} aria-label={`View ${photo.title} in the portfolio`} aria-describedby={`bts-caption-${index}`}><Photo name={photo.name} alt={photo.alt}/></a><figcaption id={`bts-caption-${index}`}><span class="bts-caption-content">{photo.moment&&<span class="bts-moment">{photo.moment}</span>}<span class="bts-film">{photo.title}</span><span class="bts-credit">{photo.role}</span>{photo.festival&&<span class="bts-festival">{photo.festival}</span>}</span></figcaption></figure>)}
  </div>
 </section>
 <style>
@@ -35,6 +35,8 @@ const photos=photographs.map(p=>({...p,moment:moments[p.id],role:roles[p.title],
  .bts-milkshake-kiss{grid-column:4/8;grid-row:3/5}
  .bts-undone-interior{grid-column:11/13;grid-row:3/5}
  .bts-zebra-festival{grid-column:13/15;grid-row:3/5}
+ .bts-frame .bts-project-link{display:block;width:100%;height:100%;padding:0;line-height:0;text-decoration:none}
+ .bts-frame .bts-project-link:hover{opacity:1}
  .bts-frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
  .bts-delilah img{object-position:50% 42%}
  .bts-sugarfree img{object-position:62% 56%}
@@ -52,7 +54,7 @@ const photos=photographs.map(p=>({...p,moment:moments[p.id],role:roles[p.title],
  .bts-milkshake-kiss .bts-film,.bts-undone-camera .bts-film{font-size:14px}
  .bts-zebra-festival .bts-moment{letter-spacing:0;text-transform:none}
  .bts-gallery .bts-frame:hover figcaption,.bts-gallery .bts-frame:focus-within figcaption{opacity:1}
- .bts-frame:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .bts-frame .bts-project-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
  @media(max-width:700px){.bts-gallery{margin-bottom:40px}.bts-gallery>h2{font-size:24px}.bts-collage{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:100px;gap:6px}.bts-collage .bts-frame{grid-column:span 2;grid-row:span 1}.bts-collage .bts-delilah{grid-column:1/-1;grid-row:span 2}.bts-collage .bts-zebra-party,.bts-collage .bts-zebra-qa{grid-row:span 2}.bts-collage .bts-sugarfree,.bts-collage .bts-zebra-set{grid-row:span 1}.bts-collage .bts-undone-interior,.bts-collage .bts-zebra-festival{grid-row:span 2}}
  @media(max-width:420px){.bts-collage{grid-auto-rows:82px}.bts-gallery .bts-frame figcaption{font-size:9px;padding:20px 8px 8px}.bts-frame .bts-film{font-size:14px}.bts-frame .bts-credit,.bts-frame .bts-festival{font-size:9px}}
  @media(hover:none),(pointer:coarse){.bts-gallery .bts-frame figcaption{opacity:1}}
